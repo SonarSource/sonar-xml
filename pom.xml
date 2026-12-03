@@ -65,7 +65,7 @@
 
     <sonar.analyzerCommons.version>2.38.0.15747</sonar.analyzerCommons.version>
     <sonar.orchestrator.version>6.4.5.4956</sonar.orchestrator.version>
-    <sonar.sonarlint-core.version>12.4.0.88193</sonar.sonarlint-core.version>
+    <sonar.sonarlint-core.version>12.5.0.88532</sonar.sonarlint-core.version>
     <sonar.pluginApi.version>14.4.0.5671</sonar.pluginApi.version>
     <sonar.scanner.version>13.23.0.7057</sonar.scanner.version>
     <!-- Version required by sonar-orchestrator due to okhttp3.
