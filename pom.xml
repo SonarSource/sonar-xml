@@ -63,7 +63,7 @@
     <!-- Required by shadow scans -->
     <sonar.organization>sonarsource</sonar.organization>
 
-    <sonar.analyzerCommons.version>2.38.0.15747</sonar.analyzerCommons.version>
+    <sonar.analyzerCommons.version>2.38.0.15814</sonar.analyzerCommons.version>
     <sonar.orchestrator.version>6.4.5.4956</sonar.orchestrator.version>
     <sonar.sonarlint-core.version>12.4.0.88193</sonar.sonarlint-core.version>
     <sonar.pluginApi.version>14.4.0.5671</sonar.pluginApi.version>
