@@ -26,7 +26,7 @@ public class TodoCommentCheck extends CommentContainsPatternChecker {
 
   public static final String RULE_KEY = "S1135";
   private static final String PATTERN = "TODO";
-  private static final String MESSAGE = "Complete the task associated to this \"TODO\" comment.";
+  private static final String MESSAGE = "Resolve this \"TODO\" comment.";
 
   public TodoCommentCheck() {
     super(PATTERN, MESSAGE);
