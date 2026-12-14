@@ -4,7 +4,7 @@
 	<foo> todo </foo>
 	<!---->
 	<!-- Noncompliant@+1 -->
-	<!-- Noncompliant@+1 {{Complete the task associated to this "TODO" comment.}} -->
+	<!-- Noncompliant@+1 {{Resolve this "TODO" comment.}} -->
       <!-- TODO -->
 <!--  ^^^^^^^^^^^^^ -->
 	<!-- Noncompliant@+1 -->
