@@ -66,7 +66,7 @@
     <sonar.analyzerCommons.version>2.39.0.15870</sonar.analyzerCommons.version>
     <sonar.orchestrator.version>6.4.5.4956</sonar.orchestrator.version>
     <sonar.sonarlint-core.version>12.5.0.88532</sonar.sonarlint-core.version>
-    <sonar.pluginApi.version>14.5.0.5698</sonar.pluginApi.version>
+    <sonar.pluginApi.version>14.6.0.5728</sonar.pluginApi.version>
     <sonar.scanner.version>13.27.0.7386</sonar.scanner.version>
     <!-- Version required by sonar-orchestrator due to okhttp3.
       If it is not explicit, then we will use the version used by sonarlint-core, which is not compatible. -->
