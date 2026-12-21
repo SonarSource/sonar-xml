@@ -60,9 +60,7 @@ jobs:
       new-version: ${{ github.event.inputs.new-version }}
       sqc-integration: ${{ github.event.inputs.sqc-integration == 'true' }}
       sqs-integration: ${{ github.event.inputs.sqs-integration == 'true' }}
-      create-sle-ticket: ${{ github.event.inputs.ide-integration == 'true' }}
-      create-sli-ticket: ${{ github.event.inputs.ide-integration == 'true' }}
-      create-slvscode-ticket: ${{ github.event.inputs.ide-integration == 'true' }}
+      create-slcore-ticket: ${{ github.event.inputs.ide-integration == 'true' }}
       branch: ${{ github.event.inputs.branch }}
       pm-email: "maximilian.sauer@sonarsource.com"
       slack-channel: ${{ github.event.inputs.dry-run != 'true' && 'squad-jvm-community' || '' }}
