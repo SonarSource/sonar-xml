@@ -17,19 +17,20 @@
 package org.sonar.plugins.xml.checks;
 
 import org.sonar.check.Rule;
+import org.sonarsource.analyzer.commons.xml.XmlFile;
+import org.sonarsource.analyzer.commons.xml.checks.SonarXmlCheck;
 
 /**
  * RSPEC-1135
  */
 @Rule(key = TodoCommentCheck.RULE_KEY)
-public class TodoCommentCheck extends CommentContainsPatternChecker {
+public class TodoCommentCheck extends SonarXmlCheck {
 
   public static final String RULE_KEY = "S1135";
-  private static final String PATTERN = "TODO";
-  private static final String MESSAGE = "Resolve this \"TODO\" comment.";
 
-  public TodoCommentCheck() {
-    super(PATTERN, MESSAGE);
+  @Override
+  public void scanFile(XmlFile file) {
+    // Temporarily suppress issues to exercise removal of this rule's ruling SARIF file.
   }
 
 }
