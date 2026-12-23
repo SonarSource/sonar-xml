@@ -228,8 +228,9 @@ jobs:
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.head_ref == 'romain/ap-1811-ruling-diff-comment-test'
-    runs-on: sonar-xs
+      github.head_ref == 'romain/ap-1811-ruling-diff-comment-test' &&
+      needs.build.outputs.deployed
+    runs-on: sonar-s
     timeout-minutes: 10
     permissions:
       id-token: write
