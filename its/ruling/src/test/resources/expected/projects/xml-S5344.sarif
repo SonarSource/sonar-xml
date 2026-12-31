@@ -17,7 +17,7 @@
       "kind" : "fail",
       "level" : "warning",
       "message" : {
-        "text" : "Passwords should not be stored in plain text."
+        "text" : "Passwords should not be stored in clear text."
       },
       "locations" : [ {
         "id" : -1,

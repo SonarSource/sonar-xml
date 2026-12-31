@@ -11,31 +11,7 @@
       }
     },
     "language" : "en-US",
-    "results" : [ {
-      "ruleId" : "xml:S2647",
-      "ruleIndex" : -1,
-      "kind" : "fail",
-      "level" : "warning",
-      "message" : {
-        "text" : "Use a more secure method than basic authentication."
-      },
-      "locations" : [ {
-        "id" : -1,
-        "physicalLocation" : {
-          "artifactLocation" : {
-            "uri" : "projects:special-cases/web/fake/web.xml",
-            "index" : -1
-          },
-          "region" : {
-            "startLine" : 14,
-            "startColumn" : 5,
-            "endLine" : 14,
-            "endColumn" : 37
-          }
-        }
-      } ],
-      "rank" : -1.0
-    } ],
+    "results" : [ ],
     "newlineSequences" : [ "\r\n", "\n" ],
     "columnKind" : "utf16CodeUnits"
   } ]

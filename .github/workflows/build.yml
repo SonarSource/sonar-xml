@@ -210,6 +210,7 @@ jobs:
             always()
             && github.event_name == 'pull_request'
             && github.event.pull_request.head.repo.full_name == github.repository
+            && github.head_ref != 'romain/ap-1811-ruling-diff-comment-test'
             && matrix.item.notify_ruling == true
             && (steps.qa-tests.outcome == 'success' || steps.qa-tests.outcome == 'failure')
           }}
@@ -220,6 +221,43 @@ jobs:
       - name: Preserve ruling test failure
         if: ${{ always() && matrix.item.notify_ruling == true && steps.qa-tests.outcome == 'failure' }}
         run: exit 1
+
+  ruling_diff_comment_test:
+    name: Exercise AP-1811 ruling diff comment
+    needs: build
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'romain/ap-1811-ruling-diff-comment-test' &&
+      needs.build.outputs.deployed
+    runs-on: sonar-s
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Get PR comment token from Vault
+        id: secrets
+        uses: SonarSource/vault-action-wrapper@v3
+        with:
+          secrets: |
+            development/github/token/{REPO_OWNER_NAME_DASH}-jira token | COMMENT_TOKEN;
+      - name: Post ruling diff comment
+        uses: SonarSource/core-languages-tooling-public/ruling-diff-comment@59ba14086fac41cfdf047cd89751c1f4bc6d2caa
+        with:
+          pr-number: ${{ github.event.pull_request.number }}
+          repository: ${{ github.repository }}
+          base-sha: ${{ github.event.pull_request.base.sha }}
+          head-sha: ${{ github.event.pull_request.head.sha }}
+          sources-root: its/sources
+          trigger-pvf: 'true'
+        env:
+          GH_TOKEN: ${{ fromJSON(steps.secrets.outputs.vault).COMMENT_TOKEN }}
 
   promote:
     needs:
