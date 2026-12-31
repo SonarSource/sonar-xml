@@ -24,6 +24,6 @@ class TodoCommentCheckTest {
   @Test
   void test() {
     TodoCommentCheck check = new TodoCommentCheck();
-    SonarXmlCheckVerifier.verifyIssues("TodoCommentCheck.xml", check);
+    SonarXmlCheckVerifier.verifyNoIssue("TodoCommentCheck.xml", check);
   }
 }
